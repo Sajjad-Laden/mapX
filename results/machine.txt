@@ -1,0 +1,8 @@
+date: 2026-11-30 10:20:46 UTC
+compiler: 13.3.0
+cpu: Intel(R) Xeon(R) Processor @ 2.10GHz
+hardware_threads: 1
+build: Release (NDEBUG defined)
+seed: 1
+queries_per_configuration: 30
+note: peak_rss_kb is the process-wide peak so far (-1 = not measured on this platform)

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MapX - Smart Navigation. Smarter Routes.</title>
+  <meta name="description" content="Traffic-aware route optimization for Dhaka, built on Dijkstra, A* and Bellman-Ford implemented in C++.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="panel" id="panel" aria-label="Route planner">
+    <header class="brand">
+      <img src="assets/logo.svg" alt="" width="40" height="40">
+      <div><h1>MapX</h1><p>Smart Navigation. Smarter Routes.</p></div>
+    </header>
+
+    <div id="data-banner" class="banner banner-warn" role="status" hidden></div>
+
+    <form id="route-form" novalidate>
+      <div class="points">
+        <div class="field">
+          <label for="origin">From</label>
+          <div class="input-row">
+            <span class="dot dot-a" aria-hidden="true">A</span>
+            <input id="origin" type="text" placeholder="Search a place or road, or click the map" autocomplete="off"
+                   role="combobox" aria-expanded="false" aria-controls="sug-origin" aria-autocomplete="list">
+            <button type="button" class="icon-btn" id="pick-origin" title="Pick start on the map" aria-label="Pick start on the map">&#9678;</button>
+          </div>
+          <ul class="suggestions" id="sug-origin" role="listbox" hidden></ul>
+        </div>
+        <button type="button" id="swap" class="swap" title="Swap start and destination" aria-label="Swap start and destination">&#8645;</button>
+        <div class="field">
+          <label for="dest">To</label>
+          <div class="input-row">
+            <span class="dot dot-b" aria-hidden="true">B</span>
+            <input id="dest" type="text" placeholder="Search a place or road, or click the map" autocomplete="off"
+                   role="combobox" aria-expanded="false" aria-controls="sug-dest" aria-autocomplete="list">
+            <button type="button" class="icon-btn" id="pick-dest" title="Pick destination on the map" aria-label="Pick destination on the map">&#9678;</button>
+          </div>
+          <ul class="suggestions" id="sug-dest" role="listbox" hidden></ul>
+        </div>
+      </div>
+
+      <fieldset class="modes">
+        <legend>Route type</legend>
+        <label class="chip"><input type="radio" name="mode" value="both" checked><span>Compare</span></label>
+        <label class="chip"><input type="radio" name="mode" value="shortest"><span>Shortest distance</span></label>
+        <label class="chip"><input type="radio" name="mode" value="fastest"><span>Fastest time</span></label>
+      </fieldset>
+
+      <label class="check"><input type="checkbox" id="alts"> Show alternative routes</label>
+
+      <details class="advanced">
+        <summary>Algorithm and traffic settings</summary>
+        <div class="adv-grid">
+          <label for="algorithm">Algorithm</label>
+          <select id="algorithm">
+            <option value="auto">Auto (Dijkstra for distance, A* for time)</option>
+            <option value="dijkstra">Dijkstra</option>
+            <option value="astar">A*</option>
+            <option value="bellman_ford">Bellman-Ford</option>
+          </select>
+          <label for="scenario">Traffic scenario</label>
+          <select id="scenario">
+            <option value="free_flow">Free flow</option>
+            <option value="normal">Normal</option>
+            <option value="peak">Peak hour</option>
+          </select>
+          <span class="adv-label">Traffic seed</span>
+          <div class="seed-row"><code id="seed-text">42</code><button type="button" id="new-seed" class="link-btn">New random pattern</button></div>
+        </div>
+        <label class="check"><input type="checkbox" id="use-traffic" checked> Use traffic in route weights</label>
+      </details>
+
+      <button type="submit" id="find" class="primary">Find route</button>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="traffic-badge" class="badge badge-sim" hidden></div>
+    <section id="results" aria-label="Routes">
+      <div class="empty">
+        <strong>Plan a route</strong>
+        <p>Search for a place or road, or click two points on the map. MapX computes the shortest and the fastest route with its own C++ algorithms.</p>
+      </div>
+    </section>
+    <section id="compare-box" hidden></section>
+    <footer class="foot">
+      <span id="graph-meta"></span>
+      <span>Routing: Dijkstra, A*, Bellman-Ford (C++). Travel times are estimates.</span>
+    </footer>
+  </aside>
+
+  <main class="map-wrap">
+    <div id="map" aria-label="Map"></div>
+    <div class="map-tools">
+      <button type="button" id="traffic-toggle" class="tool" aria-pressed="false">Traffic layer</button>
+    </div>
+    <div class="legend" id="legend" hidden aria-label="Traffic legend">
+      <span><i style="background:#16a34a"></i>Low</span>
+      <span><i style="background:#eab308"></i>Medium</span>
+      <span><i style="background:#dc2626"></i>High</span>
+      <small>simulated</small>
+    </div>
+    <button type="button" id="toggle-panel" class="panel-toggle" aria-controls="panel" aria-expanded="true">Hide panel</button>
+  </main>
+</div>
+<noscript>MapX needs JavaScript to draw the map.</noscript>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
